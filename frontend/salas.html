@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Salas disponibles - AulaReserva</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Salas disponibles</h1>
+    <p><a href="index.html">← Volver al inicio</a></p>
+  </header>
+
+  <div class="contenedor" id="lista-salas">
+    <!-- Las salas se cargarán aquí dinámicamente -->
+  </div>
+
+  <!-- Formulario de reserva (oculto hasta seleccionar una sala) -->
+  <div class="contenedor" id="formulario-reserva" style="display:none;">
+    <div class="tarjeta">
+      <h3 id="titulo-reserva">Reservar sala</h3>
+      <form id="form-reserva">
+        <input type="hidden" id="id_sala">
+        <label>Nombre:</label><br>
+        <input type="text" id="nombre_estudiante" required><br><br>
+        <label>Fecha:</label><br>
+        <input type="date" id="fecha" required><br><br>
+        <label>Hora inicio:</label><br>
+        <input type="time" id="hora_inicio" required><br><br>
+        <label>Hora fin:</label><br>
+        <input type="time" id="hora_fin" required><br><br>
+        <button type="submit" class="boton">Confirmar reserva</button>
+      </form>
+      <p id="mensaje-reserva"></p>
+    </div>
+  </div>
+
+  <script src="js/salas.js"></script>
+</body>
+</html>
