@@ -11,6 +11,18 @@
     <p><a href="index.html">← Volver al inicio</a></p>
   </header>
 
+  <div class="contenedor">
+    <div class="tarjeta">
+      <label>Filtrar por capacidad mínima:</label><br><br>
+      <select id="filtro-capacidad" class="boton" style="background-color: white; color: #2A3B33; border: 1px solid var(--light);">
+        <option value="">Todas las salas</option>
+        <option value="2">2 o más personas</option>
+        <option value="4">4 o más personas</option>
+        <option value="6">6 o más personas</option>
+      </select>
+    </div>
+  </div>
+
   <div class="contenedor" id="lista-salas">
     <!-- Las salas se cargarán aquí dinámicamente -->
   </div>
