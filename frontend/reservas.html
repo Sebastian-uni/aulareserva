@@ -15,6 +15,26 @@
     <!-- Las reservas se cargarán aquí dinámicamente -->
   </div>
 
+  <!-- Formulario de edición (oculto hasta seleccionar una reserva) -->
+  <div class="contenedor" id="formulario-edicion" style="display:none;">
+    <div class="tarjeta">
+      <h3>Editar reserva</h3>
+      <form id="form-edicion">
+        <input type="hidden" id="edit_id_reserva">
+        <label>Nombre:</label><br>
+        <input type="text" id="edit_nombre_estudiante" required><br><br>
+        <label>Fecha:</label><br>
+        <input type="date" id="edit_fecha" required><br><br>
+        <label>Hora inicio:</label><br>
+        <input type="time" id="edit_hora_inicio" required><br><br>
+        <label>Hora fin:</label><br>
+        <input type="time" id="edit_hora_fin" required><br><br>
+        <button type="submit" class="boton">Guardar cambios</button>
+      </form>
+      <p id="mensaje-edicion"></p>
+    </div>
+  </div>
+
   <script src="js/reservas.js"></script>
 </body>
 </html>

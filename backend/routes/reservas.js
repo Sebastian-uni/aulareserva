@@ -5,7 +5,7 @@ const db = require('../db');
 // GET /reservas - Visualizar todas las reservas
 router.get('/', (req, res) => {
   const query = `
-    SELECT r.id_reserva, r.nombre_estudiante, r.fecha, r.hora_inicio, r.hora_fin,
+    SELECT r.id_reserva, r.id_sala, r.nombre_estudiante, r.fecha, r.hora_inicio, r.hora_fin,
            s.nombre AS sala, s.ubicacion
     FROM reservas r
     JOIN salas s ON r.id_sala = s.id_sala
