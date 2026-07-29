@@ -91,4 +91,62 @@ router.delete('/:id', (req, res) => {
   });
 });
 
+// PUT /reservas/:id - Editar una reserva existente
+router.put('/:id', (req, res) => {
+  const { id } = req.params;
+  const { id_sala, nombre_estudiante, fecha, hora_inicio, hora_fin } = req.body;
+
+  if (!id_sala || !nombre_estudiante || !fecha || !hora_inicio || !hora_fin) {
+    return res.status(400).json({ error: 'Faltan datos obligatorios para editar la reserva' });
+  }
+
+  // Validar que no exista traslape con OTRA reserva (excluyendo la que se está editando)
+  const queryValidacion = `
+    SELECT * FROM reservas
+    WHERE id_sala = ? AND fecha = ? AND id_reserva != ?
+    AND (
+      (hora_inicio < ? AND hora_fin > ?) OR
+      (hora_inicio >= ? AND hora_inicio < ?)
+    )
+  `;
+
+  db.query(
+    queryValidacion,
+    [id_sala, fecha, id, hora_fin, hora_inicio, hora_inicio, hora_fin],
+    (err, conflictos) => {
+      if (err) {
+        console.error('Error al validar horario:', err.message);
+        return res.status(500).json({ error: 'Error al validar disponibilidad' });
+      }
+
+      if (conflictos.length > 0) {
+        return res.status(409).json({ error: 'La sala ya está reservada en ese horario' });
+      }
+
+      const queryActualizar = `
+        UPDATE reservas
+        SET id_sala = ?, nombre_estudiante = ?, fecha = ?, hora_inicio = ?, hora_fin = ?
+        WHERE id_reserva = ?
+      `;
+
+      db.query(
+        queryActualizar,
+        [id_sala, nombre_estudiante, fecha, hora_inicio, hora_fin, id],
+        (err, resultado) => {
+          if (err) {
+            console.error('Error al editar reserva:', err.message);
+            return res.status(500).json({ error: 'Error al editar la reserva' });
+          }
+
+          if (resultado.affectedRows === 0) {
+            return res.status(404).json({ error: 'Reserva no encontrada' });
+          }
+
+          res.json({ mensaje: 'Reserva actualizada exitosamente' });
+        }
+      );
+    }
+  );
+});
+
 module.exports = router;

@@ -2,11 +2,19 @@ const express = require('express');
 const router = express.Router();
 const db = require('../db');
 
-// GET /salas - Consultar todas las salas disponibles
+// GET /salas - Consultar salas, con filtro opcional por capacidad mínima
 router.get('/', (req, res) => {
-  const query = 'SELECT * FROM salas';
+  const { capacidad_min } = req.query;
 
-  db.query(query, (err, resultados) => {
+  let query = 'SELECT * FROM salas';
+  const params = [];
+
+  if (capacidad_min) {
+    query += ' WHERE capacidad >= ?';
+    params.push(capacidad_min);
+  }
+
+  db.query(query, params, (err, resultados) => {
     if (err) {
       console.error('Error al consultar salas:', err.message);
       return res.status(500).json({ error: 'Error al consultar las salas' });
